@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+
+@source '../views';
+@source '../js';
+
+/* Screens shorter than a full-HD kiosk (laptops, browsers with toolbars): tighter spacing. */
+@custom-variant short (@media (max-height: 960px));
+
+/* Kiosk screens: no visible page scrollbar on the touchscreen (set by KioskApp). */
+html.kiosk-screen { scrollbar-width: none; }
+html.kiosk-screen::-webkit-scrollbar { display: none; }
+
+@theme {
+    --font-sans: 'Atkinson Hyperlegible Next', 'Segoe UI', system-ui, sans-serif;
+
+    /* Neutral base; organization colors override --color-brand / --color-accent at runtime
+       via an inline style on the app root. */
+    --color-ink: #16213a;
+    --color-ink-soft: #4a5672;
+    --color-paper: #f3f5f9;
+    --color-line: #d8deea;
+    --color-ok: #1f7a4d;
+    --color-danger: #b42318;
+
+    --color-brand: #0b3b8c;
+    --color-accent: #f2b705;
+}
+
+html, body, #root { height: 100%; }
+
+body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* In the base layer so a component can opt out (e.g. a text field whose box shows focus). */
+@layer base {
+    :focus-visible {
+        outline: 3px solid var(--color-accent);
+        outline-offset: 2px;
+    }
+}
+
+/* Kiosk: no text selection, no callouts, no overscroll bounce on touchscreens. */
+.kiosk {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+}
+
+.kiosk button:active { transform: scale(0.985); }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .kiosk button:active { transform: none; }
+}
+
+@keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+.animate-ticker { animation: ticker 40s linear infinite; }
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+}
+.animate-rise { animation: rise 0.35s ease-out both; }
